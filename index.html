@@ -36,17 +36,18 @@ h1 i{flex:none;align-self:center;width:1px;height:1em;margin-inline:.6em;backgro
 nav{display:flex;gap:7px}
 nav a{display:grid;place-items:center;position:relative;width:37px;height:37px;border:1px solid var(--line);border-radius:50%;background:var(--white);color:var(--ink)}
 nav a::after,.btn::after{content:"";position:absolute;inset:-4px}
-.btn::after{inset:-7px}   /* keeps a 44px tap area */
-nav a:hover{background:var(--accent);border-color:var(--accent);color:var(--white)}
+.btn::after{inset:-8px}   /* keeps a 44px tap area */
+nav a:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
 .hint{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 0 auto;padding:9px 12px;border-radius:7px;background:var(--tint);color:var(--accent);font-size:13px}
 .touch{display:none}
 .keys{white-space:nowrap}
 .hint i{width:1px;height:16px;background:currentColor;opacity:.4}
 kbd{display:inline-block;min-width:20px;margin-right:3px;padding:1px 5px;border:1px solid #bfd0fb;border-radius:4px;background:var(--white);font:500 12px/16px "Work Sans",system-ui,sans-serif;text-align:center}
-.btn kbd{min-width:17px;margin:0 -4px 0 7px;padding:0 4px;font-size:10px;line-height:14px;border-color:#52525b;background:#3f3f46}
+.btn kbd{min-width:17px;margin:0 -4px 0 7px;padding:0 4px;font-size:10px;line-height:14px;border-color:var(--line);background:var(--canvas)}
 [hidden]{display:none!important}
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:31px;padding:0 14px;border:0;cursor:pointer;border-radius:99px;background:var(--ink);color:var(--white);font:500 12px "Work Sans",system-ui,sans-serif;white-space:nowrap}
-.btn:hover{background:var(--accent)}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:31px;padding:0 14px;border:1px solid var(--line);cursor:pointer;border-radius:99px;background:var(--white);color:var(--ink);font:500 12px "Work Sans",system-ui,sans-serif;white-space:nowrap}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.btn:hover kbd{background:#3f3f46;border-color:#52525b}
 #deck{overflow:hidden;position:relative;width:100%;aspect-ratio:16/9;flex:none;background:var(--canvas)}
 #deck p{position:absolute;inset:0;display:grid;place-items:center;margin:0}
 /* Loading: the dot of the j bounces until Figma's player covers it */
