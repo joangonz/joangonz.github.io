@@ -37,6 +37,7 @@ nav{display:flex;gap:7px}
 nav a{display:grid;place-items:center;position:relative;width:37px;height:37px;border:1px solid var(--line);border-radius:50%;background:var(--white);color:var(--ink)}
 nav a::after,.btn::after{content:"";position:absolute;inset:-4px}
 .btn::after{inset:-8px}   /* keeps a 44px tap area */
+nav .cv{width:auto;padding:0 14px;border-radius:99px;font:500 13px "Work Sans",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
 nav a:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
 .hint{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0 0 0 auto;padding:9px 12px;border-radius:7px;background:var(--tint);color:var(--accent);font-size:13px}
 .touch{display:none}
@@ -81,7 +82,7 @@ h1.play .hop{fill:var(--accent)}
 #deck:fullscreen iframe{--w:min(100vw,100vh*16/9);--h:min(100vh,100vw*9/16)}   /* whole slide, any screen shape */
 @media(pointer:coarse){.keys{display:none}.touch{display:inline}}
 /* Narrower windows: the hint moves to its own row, full width */
-@media(max-width:1275px){
+@media(max-width:1365px){
   header{flex-wrap:wrap;padding-bottom:4px}
   .btn{margin-left:auto}
   .hint{order:1;width:100%;margin:0}
@@ -101,6 +102,11 @@ h1.play .hop{fill:var(--accent)}
   .btn{margin-left:0}
   .note{display:block;margin:14px var(--edge);color:#52525b;font-size:14px;text-align:center}
 }
+/* Small phones: the hint gets its own row, so the résumé link and button fit beside the icons */
+@media(max-width:480px) and (orientation:portrait){
+  .hint{order:1;flex:none;width:100%}
+  .btn{margin-left:auto}
+}
 /* Phone held sideways: no header, the whole slide fills the screen */
 @media(orientation:landscape) and (max-height:500px) and (pointer:coarse){
   header{display:none}
@@ -115,6 +121,7 @@ h1.play .hop{fill:var(--accent)}
   <nav aria-label="Contact">
     <a href="mailto:joangonzalez27@gmail.com" aria-label="Email Joan" title="joangonzalez27@gmail.com"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7L22 7"/></svg></a>
     <a href="https://www.linkedin.com/in/joangonzalez27" aria-label="Joan on LinkedIn" title="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></a>
+    <a class="cv" href="Joan-Gonzalez-Resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)" title="Résumé (PDF)">Résumé</a>
   </nav>
   <p class="hint"><span class="keys"><kbd>←</kbd><kbd>→</kbd> or <kbd>Click slide</kbd> to navigate</span><i class="keys" aria-hidden="true"></i><span class="keys"><kbd>R</kbd> to restart</span><span class="touch">Tap to move forward.</span><i class="keys" aria-hidden="true"></i><span>Directly interact with prototypes</span><span class="turn">Turn sideways for a bigger view</span></p>
   <button class="btn" id="full" type="button" hidden>Full screen <kbd class="keys">F</kbd></button>
